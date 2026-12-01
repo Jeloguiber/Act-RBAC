@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <p class="subtitle">Please login to your account</p>
+
+        <form id="login-form">
+
+            <div class="input-group">
+                <label for="username">Username</label>
+
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <div class="footer">
+            <p>Secure Role-Based Access System</p>
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+        <script>
+        
+        const savedSession = getSession();if (savedSession) {  openDashboard(savedSession.role);
+        } function openDashboard(role) {
+            if (role === "admin") {  window.location.href = "dashboard/admin-dashboard.html";
+               } else if (role === "staff") {
+                window.location.href = "dashboard/staff-dashboard.html";
+
+            } else if (role === "user") {
+                window.location.href = "dashboard/user-dashboard.html";
+            }
+        }
+        document.getElementById("login-form") .addEventListener("submit", function(event) {event.preventDefault();
+
+                const username = document.getElementById("username").value.trim();
+                const password = document.getElementById("password").value;
+                const session = login(username, password);
+                const message = document.getElementById("message");
+
+                if (session) {  message.style.color = "#86efac";
+                    message.textContent = "Login successful!"; openDashboard(session.role);
+
+                } else {
+
+                    message.style.color = "#fca5a5";
+                    message.textContent = "Invalid username or password.";
+                }
+        });
+    </script>
+    </body>
+     </html>
+

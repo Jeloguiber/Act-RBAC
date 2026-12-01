@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #3b1d70, transparent 40%),
+        radial-gradient(circle at bottom right, #24104e, transparent 40%),
+        linear-gradient(135deg, #0f0720, #1b1035, #10091e);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    color: #ffffff;
+    overflow: hidden;
+}
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #8b5cf6;
+    filter: blur(150px);
+    opacity: 0.25;
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #6366f1;
+    filter: blur(150px);
+    opacity: 0.20;
+    bottom: -100px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+.dashboard-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 500px;
+
+    padding: 40px 30px;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 85px;
+}
+.dashboard-header > div {
+    width: 100%;
+    padding: 25px 20px;
+
+    text-align: center;
+    background: rgba(167, 139, 250, 0.15);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(196, 181, 253, 0.20);
+    border-radius: 50px;
+
+    transition: 0.3s ease;
+}
+
+.dashboard-header > div:hover {
+    background: rgba(196, 181, 253, 0.25);
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    font-weight: 500;
+    color: #ffffff;
+
+    margin-bottom: 12px;
+}
+
+#welcome-message {
+    font-size: 15px;
+    color: #ddd6fe;
+    line-height: 1.6;
+}
+
+.logout-btn {
+    width: 80%;
+    max-width: 260px;
+
+    padding: 16px 25px;
+    margin-top: auto;
+
+    border: 1px solid rgba(196, 181, 253, 0.20);
+    border-radius: 50px;
+
+    
+    background: rgba(167, 139, 250, 0.15);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(196, 181, 253, 0.30);
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.20);
+}
+
+.logout-btn:active {
+    background: #a78bfa;
+    transform: scale(0.96);
+}
+
+.logout-btn:focus {
+    background: #a78bfa;
+    outline: none;
+}
+
+.card {
+    padding: 30px;
+    margin-bottom: 25px;
+
+    background: rgba(167, 139, 250, 0.15);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(196, 181, 253, 0.20);
+    border-radius: 35px;
+}
+
+.card h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ddd6fe;
+    line-height: 1.7;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+
+.dashboard-item {
+    padding: 28px;
+
+    background: rgba(167, 139, 250, 0.15);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(196, 181, 253, 0.20);
+    border-radius: 35px;
+
+    transition: 0.3s ease;
+}
+
+.dashboard-item:hover {
+    transform: translateY(-5px);
+    background: rgba(196, 181, 253, 0.25);
+}
+
+.dashboard-item h2 {
+    color: #ffffff;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.dashboard-item p {
+    color: #ddd6fe;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .dashboard-container {
+        max-width: 450px;
+    }
+
+    .dashboard-header {
+        min-height: 430px;
+        padding: 30px 22px;
+        border-radius: 65px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    #welcome-message {
+        font-size: 14px;
+    }
+
+    .dashboard-header > div {
+        padding: 22px 15px;
+    }
+
+    .logout-btn {
+        width: 85%;
+        font-size: 16px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .dashboard-item {
+        padding: 23px;
+    }
+}

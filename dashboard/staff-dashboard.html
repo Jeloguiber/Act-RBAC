@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BRAC | Staff Dashboard</title>
+
+    <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+               <h1>Welcome to the Staff Dashboard</h1>
+
+                <p id="welcome"></p>
+            </div>
+
+            <button id="logout" type="button" class="logout-btn">
+                Logout
+            </button>
+        </header>
+
+    </div>
+
+    <script src="../js/auth.js"></script>
+
+    <script>
+        
+        const session = requireRole("staff");
+        if (session) {
+            document.getElementById("welcome").textContent =
+                "Hello, " + session.username +
+                "! You are logged in as Staff.";
+        }
+        document.getElementById("logout") .addEventListener("click", logout);
+    </script>
+</body>
+</html>

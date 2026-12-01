@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BRAC | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                
+                <h1>Welcome to the Admin Dashboard</h1>
+                <p id="welcome-message"></p>
+            </div>
+
+            <button id="logout" type="button" class="logout-btn">
+                Logout
+            </button>
+        </header>
+
+    </div>
+
+    <script src="../js/auth.js"></script>
+
+    <script>
+        
+        const session = requireRole("admin");
+
+        
+        if (session) {
+            document.getElementById("welcome-message").textContent =
+                "Hello, " + session.username +
+                "! You are logged in as an admin.";
+        }
+
+        // Logout
+        document.getElementById("logout")
+            .addEventListener("click", logout);
+    </script>
+
+</body>
+</html>
